@@ -465,10 +465,9 @@ struct SynTHBloKDualFilterWidget : ModuleWidget {
         setPanel(createPanel(asset::plugin(pluginInstance, "res/SynTHBloKDualFilter.svg")));
         // screws in the corners, like the other SynTHBloK panels, so the header title sits right of the left one
         const float PW = 223.52f;
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(3.5f, 3.5f))));
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(PW - 3.5f, 3.5f))));
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(3.5f, 125.f))));
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(PW - 3.5f, 125.f))));
+        // Panel polish (Nov 29 2026): VCV screw spots + NoiZee ToYz lettering on the bottom rail
+        addStdScrews(this);
+        addNztFooter(this);
 
         // the two filter sections (mm, from the panel layout)
         for (int f = 0; f < 2; f++) {
@@ -522,10 +521,10 @@ struct SynTHBloKDualFilterWidget : ModuleWidget {
         cell(module, 102.4f, 105.4f, 27.2f, DF::ROUTE_PARAM, "SERIES", 0);
         cell(module, 102.4f, 110.7f, 27.2f, DF::ROUTE_PARAM, "PARALLEL", 1);
         cell(module, 102.4f, 116.0f, 27.2f, DF::ROUTE_PARAM, "STEREO", 2);
-        display(135.f, 102.6f, 14.f, 7.2f);
-        cell(module, 136.2f, 104.0f, 11.6f, DF::LINK_PARAM, "LINK", -1)->latch = true;
-        small(module, 142.f, 116.5f, DF::OFFSET_PARAM);
-        small(module, 155.5f, 110.f, DF::MIX_PARAM);
+        display(135.f, 100.8f, 14.f, 5.8f);   // polish Nov 29 2026: LINK up, OFFSET + MIX share one row inside the plate
+        cell(module, 136.2f, 101.5f, 11.6f, DF::LINK_PARAM, "LINK", -1)->latch = true;
+        small(module, 142.f, 113.8f, DF::OFFSET_PARAM);
+        small(module, 155.5f, 113.8f, DF::MIX_PARAM);
 
         // jacks
         const int ins[7] = {DF::IN_L_INPUT, DF::IN_R_INPUT, DF::VOCT_INPUT, DF::CUT_A_INPUT, DF::CUT_B_INPUT, DF::SYNC_INPUT, DF::GATE_INPUT};
