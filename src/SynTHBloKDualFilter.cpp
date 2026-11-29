@@ -530,7 +530,9 @@ struct SynTHBloKDualFilterWidget : ModuleWidget {
         const int ins[7] = {DF::IN_L_INPUT, DF::IN_R_INPUT, DF::VOCT_INPUT, DF::CUT_A_INPUT, DF::CUT_B_INPUT, DF::SYNC_INPUT, DF::GATE_INPUT};
         for (int i = 0; i < 7; i++) addInput(createInputCentered<BlackJack>(mm2px(Vec(10.f + i * 12.8f, 113.f)), module, ins[i]));
         const int outs[4] = {DF::OUT_A_OUTPUT, DF::OUT_B_OUTPUT, DF::OUT_L_OUTPUT, DF::OUT_R_OUTPUT};
-        for (int i = 0; i < 4; i++) addOutput(createOutputCentered<BlackJack>(mm2px(Vec(174.f + i * 13.2f, 113.f)), module, outs[i]));
+        addOutPlate(this, 172.68f, 107.95f, 212.72f, 120.75f, 22);   // output plate (Nov 29 2026, Nick): A, B, L OUT R evenly at 10 mm, centred in the OUT card
+        const float OX[4] = {177.7f, 187.7f, 197.7f, 207.7f};
+        for (int i = 0; i < 4; i++) addOutput(createOutputCentered<BlackJack>(mm2px(Vec(OX[i], 113.f)), module, outs[i]));
     }
 };
 
