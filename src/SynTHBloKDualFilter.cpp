@@ -457,7 +457,7 @@ struct SynTHBloKDualFilterWidget : ModuleWidget {
         addChild(b);
     }
     void small(DF* module, float x, float y, int param) {
-        addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(x, y)), module, param));
+        addParam(createParamCentered<NztGK_S>(mm2px(Vec(x, y)), module, param));
     }
 
     SynTHBloKDualFilterWidget(DF* module) {
@@ -468,15 +468,16 @@ struct SynTHBloKDualFilterWidget : ModuleWidget {
         // Panel polish (Nov 29 2026): VCV screw spots + NoiZee ToYz lettering on the bottom rail
         addStdScrews(this);
         addNztFooter(this);
+        addLightSwap(this, "res/SynTHBloKDualFilter.svg");   // LIGHT PANEL (Dec 5 2026): the menu's light face
 
         // the two filter sections (mm, from the panel layout)
         for (int f = 0; f < 2; f++) {
             float x0 = f ? 112.76f : 2.f;
             int o = f * 4;
-            addParam(createParamCentered<RoundBigBlackKnob>(mm2px(Vec(x0 + 18.f, 35.f)), module, DF::A_CUT_PARAM + o));
-            addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(x0 + 42.f, 28.f)), module, DF::A_RES_PARAM + o));
-            addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(x0 + 59.f, 28.f)), module, DF::A_DRIVE_PARAM + o));
-            addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(x0 + 50.5f, 47.f)), module, DF::A_MODE_PARAM + o));
+            addParam(createParamCentered<NztGK_B>(mm2px(Vec(x0 + 18.f, 35.f)), module, DF::A_CUT_PARAM + o));
+            addParam(createParamCentered<NztGK_M>(mm2px(Vec(x0 + 42.f, 28.f)), module, DF::A_RES_PARAM + o));
+            addParam(createParamCentered<NztGK_M>(mm2px(Vec(x0 + 59.f, 28.f)), module, DF::A_DRIVE_PARAM + o));
+            addParam(createParamCentered<NztGK_M>(mm2px(Vec(x0 + 50.5f, 47.f)), module, DF::A_MODE_PARAM + o));
             DFFilterDisplay* d = createWidget<DFFilterDisplay>(mm2px(Vec(x0 + 70.f, 19.5f)));
             d->box.size = mm2px(Vec(34.f, 27.f));
             d->module = module; d->filter = f;
@@ -534,6 +535,7 @@ struct SynTHBloKDualFilterWidget : ModuleWidget {
         const float OX[4] = {177.7f, 187.7f, 197.7f, 207.7f};
         for (int i = 0; i < 4; i++) addOutput(createOutputCentered<BlackJack>(mm2px(Vec(OX[i], 113.f)), module, outs[i]));
     }
+    void appendContextMenu(Menu* menu) override { addLightMenu(menu, module); }   // LIGHT PANEL (Dec 5 2026)
 };
 
-Model* modelSynTHBloKDualFilter = createModel<SynTHBloKDualFilter, SynTHBloKDualFilterWidget>("DualFilter");
+Model* modelSynTHBloKDualFilter = createModel<WithLight<SynTHBloKDualFilter>, SynTHBloKDualFilterWidget>("DualFilter");
